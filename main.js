@@ -135,6 +135,9 @@ $("form").addEventListener("submit", function(e) {
     simpan();
     $("form").reset();
 
+    $("filter-matkul").value = "";
+    $("filter-status").value = "";
+
     tampil();
     tampilHome();
     tampilStatistik();
