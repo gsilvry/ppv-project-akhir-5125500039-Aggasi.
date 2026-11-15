@@ -81,8 +81,13 @@ $("form-login").addEventListener("submit", function(e) {
 
         bukaHalaman("home");
     } catch (error) {
-        alert("Terjadi kesalahan saat memuat data.");
-    }
+    namaAktif = "";
+    nrpAktif = "";
+    state = [];
+
+    alert("Terjadi kesalahan saat memuat data. Periksa data penyimpanan Anda.");
+}
+
 });
 
 // LOGOUT
