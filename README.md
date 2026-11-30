@@ -15,10 +15,12 @@ pencatat-tugas-modular/
 ├── README.md
 ├── MODULE_MAP.md
 ├── DEBUG_LOG.md
+├──RADMAP.md
 └── src/
     ├── main.js
     ├── storage.js
     ├── state.js
+    ├── komponen.js
     └── ui.js
 ```
 
