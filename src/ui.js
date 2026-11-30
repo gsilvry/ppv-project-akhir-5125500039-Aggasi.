@@ -1,3 +1,4 @@
+import { buatKartuTugas } from "./komponen.js";
 const $ = (id) => document.getElementById(id);
 
 export function tampilkanHalaman(id) {
@@ -66,48 +67,23 @@ export function tampilkanDaftarTugas(daftarTugas, onUbahStatus, onHapus) {
 
     let nomorBelumSelesai = 0;
 
-    daftarTugas.forEach((tugas) => {
+    daftarTugas
+    .filter((tugas) => tugas && typeof tugas === "object")
+    .forEach((tugas) => {
         if (!tugas.selesai) nomorBelumSelesai++;
 
-        const li = document.createElement("li");
-        const barisAtas = document.createElement("div");
-        barisAtas.className = tugas.selesai ? "selesai" : "";
-        barisAtas.textContent = tugas.selesai
-            ? tugas.judul
-            : `${nomorBelumSelesai}. ${tugas.judul}`;
+        const kartu = buatKartuTugas(
+            tugas,
+            nomorBelumSelesai,
+            onUbahStatus,
+            onHapus
+        );
 
-        const info = document.createElement("div");
-        info.className = "tugas-info";
-        info.textContent = `${tugas.matkul} | Deadline: ${
-            tugas.deadline || "Tidak ada deadline"
-        }`;
-
-        const label = document.createElement("label");
-        const checkbox = document.createElement("input");
-        checkbox.type = "checkbox";
-        checkbox.checked = tugas.selesai;
-        checkbox.style.display = "inline-block";
-        checkbox.style.width = "auto";
-        checkbox.style.margin = "8px";
-        checkbox.addEventListener("change", () => {
-            onUbahStatus(tugas.id, checkbox.checked);
-        });
-
-        label.append(checkbox, document.createTextNode(" Selesai"));
-
-        const tombolHapus = document.createElement("button");
-        tombolHapus.type = "button";
-        tombolHapus.textContent = "Hapus";
-        tombolHapus.className = "hapus";
-        tombolHapus.addEventListener("click", () => onHapus(tugas.id));
-
-        li.append(barisAtas, info, label, document.createElement("br"), tombolHapus);
-        list.appendChild(li);
+        list.appendChild(kartu);
     });
 
     $("jumlah-filter").textContent = `Jumlah tugas: ${daftarTugas.length}`;
 }
-
 export function tampilkanHome(ringkasan, ringkasanMatkul) {
     $("total-home").textContent = ringkasan.total;
     $("belum-home").textContent = ringkasan.belum;

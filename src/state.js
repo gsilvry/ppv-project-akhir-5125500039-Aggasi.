@@ -9,7 +9,7 @@ export function loginPengguna(nama, nrp) {
         throw new Error("Nama harus minimal 3 karakter.");
     }
 
-    if (!/^\\d{10}$/.test(nrp)) {
+    if (!/^\d{10}$/.test(nrp)) {
         throw new Error("NRP harus tepat 10 angka dan tidak boleh mengandung huruf.");
     }
 
@@ -93,8 +93,11 @@ export function hitungRingkasan() {
 }
 
 export function ambilDaftarMatkul() {
-    return [...new Set(daftarTugas.map((tugas) => tugas.matkul))]
-        .sort((a, b) => a.localeCompare(b));
+    return [...new Set(
+        daftarTugas
+            .filter((tugas) => tugas && typeof tugas.matkul === "string")
+            .map((tugas) => tugas.matkul)
+    )].sort((a, b) => a.localeCompare(b));
 }
 
 export function filterTugas(filterMatkul = "", filterStatus = "") {
