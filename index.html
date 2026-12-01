@@ -96,6 +96,49 @@
 
     <footer><p>♡ Pencatat Tugas ♡</p></footer>
 
-    <script type="module" src="src/main.js"></script>
-</body>
+<script>
+    window.DEMO_KIT = {
+        kunciStorage: [
+            "pencatat-tugas:v1:9999999999",
+            "pencatat-tugas-9999999999"
+        ],
+
+        isiContoh() {
+            const dataContoh = {
+                nama: "Pengguna Demo",
+                tugas: [
+                    {
+                        id: 1,
+                        judul: "Membuat desain antarmuka",
+                        matkul: "Desain UI/UX",
+                        deadline: "2026-12-05",
+                        selesai: true
+                    },
+                    {
+                        id: 2,
+                        judul: "Menyelesaikan laporan praktikum",
+                        matkul: "Praktikum Pemrograman Visual",
+                        deadline: "2026-12-07",
+                        selesai: false
+                    },
+                    {
+                        id: 3,
+                        judul: "Membuat video dokumentasi",
+                        matkul: "Produksi Multimedia",
+                        deadline: "2026-12-10",
+                        selesai: false
+                    }
+                ]
+            };
+
+            localStorage.setItem(
+                "pencatat-tugas:v1:9999999999",
+                JSON.stringify(dataContoh)
+            );
+        }
+    };
+</script>
+
+<script src="demo-kit.js"></script>
+<script type="module" src="src/main.js"></script></body>
 </html>
